@@ -3,7 +3,7 @@
 \usepackage{booktabs,tabularx,hyperref}
 \hypersetup{pdftitle={Directive Watchdog: Three-Layer Monitoring for AI Agent Tasks},colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
 \title{Directive Watchdog: Three-Layer Monitoring for AI Agent Tasks}
-\author{Benjamin Stanley Frohman\\Independent Researcher\\\href{https://orcid.org/0009-0006-7068-3718}{ORCID 0009-0006-7068-3718}}
+\author{Benjamin Stanley Frohman\\Independent Researcher, Texas, United States\\\href{https://orcid.org/0009-0006-7068-3718}{ORCID 0009-0006-7068-3718}}
 \date{December 28, 2026}
 \begin{document}
 \maketitle
@@ -62,7 +62,9 @@ The fixed example contains six tasks. At 15:00 Chicago time on January 5, 2026, 
 The tool depends on the agent keeping accurate task records. It cannot run itself if the scheduler stops, and it cannot confirm that a chat message or text reached the owner. A crash between delivery and recording can produce a duplicate alert. The first escalation after an overnight period waits until the scheduler runs again. Tests cover selected software cases and are not a formal proof. No measurement has yet been made of how many stalled tasks the method catches in everyday use or how often it interrupts the owner unnecessarily.
 
 \section{Availability}
-Source code, the agent skill, example data, and tests are available under the MIT license at:\par\smallskip\centerline{\url{https://github.com/BenFrohman/directive-watchdog}}\smallskip The runtime uses only the Python standard library and requires no credentials.
+This paper describes Directive Watchdog version 1.0.0. Its source code, the agent skill, example data, and tests are available under the MIT license at:\par\smallskip\centerline{\url{https://github.com/BenFrohman/directive-watchdog}}\smallskip The runtime uses only the Python standard library and requires no credentials.
+
+Zenodo DOI: [to be added after the first Zenodo publication]
 
 \bibliographystyle{plain}
 \bibliography{references}
