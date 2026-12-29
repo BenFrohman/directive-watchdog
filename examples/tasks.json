@@ -1,0 +1,68 @@
+{
+  "tasks": [
+    {
+      "id": "write-notes",
+      "title": "Write release notes",
+      "status": "open",
+      "created_at": "2026-01-05T14:00:00-06:00",
+      "last_progress_at": "2026-01-05T14:30:00-06:00",
+      "reminders": []
+    },
+    {
+      "id": "grant-access",
+      "title": "Update the project settings",
+      "status": "blocked",
+      "created_at": "2026-01-05T13:00:00-06:00",
+      "blocker": {
+        "kind": "permission",
+        "detail": "The connected account cannot edit settings",
+        "action": "Grant edit access to the project.",
+        "since": "2026-01-05T14:15:00-06:00"
+      },
+      "reminders": []
+    },
+    {
+      "id": "build-report",
+      "title": "Build the weekly report",
+      "status": "open",
+      "created_at": "2026-01-05T09:00:00-06:00",
+      "reminders": []
+    },
+    {
+      "id": "delete-posts",
+      "title": "Delete five flagged X posts",
+      "status": "blocked",
+      "created_at": "2026-01-05T08:00:00-06:00",
+      "blocker": {
+        "kind": "sign-in",
+        "detail": "The X connection has no delete tool and the browser is signed out",
+        "action": "Sign in to X in the browser.",
+        "since": "2026-01-05T08:30:00-06:00"
+      },
+      "reminders": [
+        "2026-01-05T09:00:00-06:00"
+      ]
+    },
+    {
+      "id": "choose-format",
+      "title": "Export the data",
+      "status": "blocked",
+      "created_at": "2026-01-05T08:00:00-06:00",
+      "blocker": {
+        "kind": "decision",
+        "detail": "Two export formats are available",
+        "action": "Choose CSV or JSON.",
+        "since": "2026-01-05T10:00:00-06:00"
+      },
+      "reminders": [
+        "2026-01-05T12:00:00-06:00"
+      ]
+    },
+    {
+      "id": "archive-copy",
+      "title": "Save a local copy",
+      "status": "done",
+      "created_at": "2026-01-05T08:00:00-06:00"
+    }
+  ]
+}

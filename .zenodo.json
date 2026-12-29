@@ -1,0 +1,28 @@
+{
+  "title": "Directive Watchdog: Three-Layer Monitoring for AI Agent Tasks",
+  "upload_type": "software",
+  "description": "A three-layer watchdog for AI agent directives: immediate blocker alerts, a scheduled sweep every three hours, and phone escalation for unanswered blockers. Includes a Python command-line tool, an agent skill, automated tests, and a short paper describing the method.",
+  "creators": [
+    {
+      "name": "Frohman, Benjamin Stanley",
+      "orcid": "0009-0006-7068-3718",
+      "affiliation": "Independent Researcher, Texas, United States"
+    }
+  ],
+  "license": "MIT",
+  "version": "1.0.0",
+  "access_right": "open",
+  "keywords": [
+    "AI agents",
+    "task monitoring",
+    "watchdog",
+    "human oversight"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/BenFrohman/directive-watchdog",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

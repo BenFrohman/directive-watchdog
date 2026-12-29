@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,tabularx,hyperref}
+\hypersetup{pdftitle={Directive Watchdog: Three-Layer Monitoring for AI Agent Tasks},colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
+\title{Directive Watchdog: Three-Layer Monitoring for AI Agent Tasks}
+\author{Benjamin Stanley Frohman\\Independent Researcher\\\href{https://orcid.org/0009-0006-7068-3718}{ORCID 0009-0006-7068-3718}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An AI agent can stop on a task and never tell the person who assigned it. Directive Watchdog is an MIT-licensed Python command-line tool and agent skill that identifies blocked and stalled directives and writes alerts for the task owner. It combines an immediate blocker alert, a scheduled sweep, and an escalation to the owner's phone. The repository contains 95 automated tests of classification, time boundaries, rendering, and input validation. This paper describes the rules and the tested behavior; it does not report a field study.
+\end{abstract}
+
+\section{Motivation}
+On December 28, 2026, five flagged X posts were queued for deletion. The X connector had no delete tool, and the browser was not signed in. The posts remained undeleted all day. Nobody told the owner until he asked, and he then directed a fix. The underlying permissions still needed resolution, but the owner's lack of information was a separate failure that monitoring could have prevented.
+
+Language-model agents interleave reasoning with actions in external environments \cite{yao2022,wang2023}. Studies of multi-agent systems document failures in task specification, coordination, and verification \cite{cemri2025}. When a task needs a human decision, the agent has to surface that need at an appropriate time \cite{horvitz1999}. Directive Watchdog addresses the reporting failure: an unfinished directive must remain visible to the person who gave it.
+
+\section{Method}
+Human interaction with automation depends on what information the system acquires and which decisions it passes to a person \cite{parasuraman2000}. Directive Watchdog passes a specific request to the owner and leaves delivery to the agent. Each alert names the task, explains the problem, and gives one action. That format follows the broader aim of making an AI system's state and capabilities understandable to its user \cite{amershi2019}.
+
+\subsection{Task record}
+A task has a unique identifier, a title, a creation time, and one of four states: open, blocked, done, or cancelled. A blocked task also records one of four causes: sign-in, permission, failed step, or decision. The agent records progress, delivered reminders, owner responses, and phone escalations separately. Timestamps must include a time zone and are compared as absolute instants \cite{rfc3339}. Unknown fields, duplicate identifiers, and timestamps later than the scan are rejected.
+
+For an active task, let $t$ be the scan time and let $b$ be the latest of task creation, last recorded progress, and, for a blocked task, the start of the current blocker. Only notifications at or after $b$ apply to the current period of inactivity.
+
+\subsection{Three layers}
+\paragraph{Instant alert.} When a blocked task has no delivered reminder since its current blocker began, the instant mode writes an alert. The agent skill calls for this check as soon as the blocker occurs. Instant alerts bypass quiet hours.
+
+\paragraph{Scheduled sweep.} The default schedule is 09:00, 12:00, 15:00, 18:00, and 21:00 every day, in America/Chicago time. A task is stalled when $t-b \geq 3$ hours and no reminder, escalation, or owner response for the current period occurred within the preceding 6 hours. This independent pass catches tasks whose initial alert was missed and tasks that stopped without recording a blocker. It is a periodic check of observable progress, comparable to monitoring for actionable symptoms in distributed systems \cite{edirisooriya2016}. Lack of progress is treated as a reason to notify, not as proof that the agent has failed; distributed failure detection makes a related distinction between suspicion and certainty \cite{chandra1996}.
+
+\paragraph{Escalation.} A blocked task escalates when 6 hours have passed since the first applicable reminder that the owner has not answered. Subsequent reminders do not restart this interval. An owner response stops escalation for earlier reminders. Once an escalation is delivered and recorded, it is not sent again for the same unanswered sequence. An open task without a blocker can receive chat reminders but does not trigger a phone escalation.
+
+\subsection{Classification and quiet hours}
+Closed tasks are classified as \texttt{ok}. For active tasks, escalation is checked first, then stalling. Any remaining blocked task is \texttt{blocked}; any remaining open task is \texttt{ok}. Thus at most one alert per task appears in a sweep.
+
+Default quiet hours run from 21:01 inclusive to 09:00 exclusive, leaving the 21:00 minute available for the last scheduled sweep. Quiet hours suppress sweep and escalation output while preserving the classification. All three thresholds and the quiet interval are configurable. Every threshold is inclusive at its boundary.
+
+The command-line tool reads a JSON file and prints text or JSON. It does not send messages or modify the file. The operating agent records a notification only after successful delivery, so a failed delivery leaves the alert due. A new blocker alert and a sweep reminder can both be due for a never-reported blocker; the skill tells the agent to send that alert once.
+
+\section{Verification}
+The test suite uses pytest and fixed timestamps. All 95 tests passed locally on Python 3.9. The continuous integration workflow runs the same suite on Python 3.9 and 3.12, fails if any test is skipped, installs the package, and runs the installed command.
+
+{\small
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Area & Checked behavior \\
+\midrule
+Time boundaries & Stalling begins at 3 hours; a new reminder or an escalation becomes due after 6 hours. \\
+Escalation & Repeated reminders do not delay escalation; owner responses stop it; recorded escalations do not repeat. \\
+Quiet hours & All five default sweep times are active; overnight and daylight-saving boundaries hold; instant alerts remain available. \\
+Input and output & Malformed input exits with code 2; empty scans print no alerts; alerts occupy one line per task; scanning leaves the input unchanged. \\
+\bottomrule
+\end{tabularx}
+\end{center}}
+
+The fixed example contains six tasks. At 15:00 Chicago time on January 5, 2026, the tool classifies two as \texttt{ok}, two as \texttt{blocked}, one as \texttt{stalled}, and one as \texttt{escalate}. It renders one instant alert for the newly blocked task and two sweep alerts.
+
+\section{Limitations}
+The tool depends on the agent keeping accurate task records. It cannot run itself if the scheduler stops, and it cannot confirm that a chat message or text reached the owner. A crash between delivery and recording can produce a duplicate alert. The first escalation after an overnight period waits until the scheduler runs again. Tests cover selected software cases and are not a formal proof. No measurement has yet been made of how many stalled tasks the method catches in everyday use or how often it interrupts the owner unnecessarily.
+
+\section{Availability}
+Source code, the agent skill, example data, and tests are available under the MIT license at:\par\smallskip\centerline{\url{https://github.com/BenFrohman/directive-watchdog}}\smallskip The runtime uses only the Python standard library and requires no credentials.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "directive-watchdog"
+version = "1.0.0"
+description = "Three-layer watchdog for blocked and stalled AI agent directives"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Benjamin Stanley Frohman"}]
+dependencies = []
+
+[project.scripts]
+watchdog = "watchdog:main"
+
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+py-modules = ["watchdog"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
