@@ -159,12 +159,16 @@ If you use this repository or its paper, cite it using [CITATION.cff](CITATION.c
   title  = {Directive Watchdog: Three-Layer Monitoring for AI Agent Tasks},
   year   = {2026},
   version = {1.0.0},
+  doi     = {10.5281/zenodo.25737776},
   url    = {https://github.com/BenFrohman/directive-watchdog},
   note   = {ORCID: 0009-0006-7068-3718}
 }
 \`\`\`
 
-Zenodo DOI: [to be added after the first Zenodo publication]
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25737775.svg)](https://doi.org/10.5281/zenodo.25737775)
+
+Zenodo concept DOI (all versions): [10.5281/zenodo.25737775](https://doi.org/10.5281/zenodo.25737775).  
+Zenodo DOI for version 1.0.0: [10.5281/zenodo.25737776](https://doi.org/10.5281/zenodo.25737776).
 
 ## License
 
