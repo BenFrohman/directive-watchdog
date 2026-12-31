@@ -1,4 +1,4 @@
-# Directive Watchdog: GBS Playbook 23
+# Directive Watchdog: GBS Playbook 14
 
 [![CI](https://github.com/BenFrohman/directive-watchdog/actions/workflows/ci.yml/badge.svg)](https://github.com/BenFrohman/directive-watchdog/actions/workflows/ci.yml)
 
